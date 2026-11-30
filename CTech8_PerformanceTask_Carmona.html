@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Carmona Family • Christmas Edition</title>
+  <style>
+    :root {
+      --bg-main: #fbfbf7;
+      --xmas-red: #b91c1c;
+      --xmas-red-dark: #7f1d1d;
+      --xmas-green: #15803d;
+      --xmas-green-dark: #14532d;
+      --gold-primary: #d97706;
+      --gold-accent: #f59e0b;
+      --gold-light: #fef3c7;
+      --snow-white: #ffffff;
+      --card-border: #fcd34d;
+      --text-black: #111827;
+      --text-muted: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-black);
+      line-height: 1.6;
+    }
+
+    /* Top Sticky Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold-accent);
+      padding: 16px 20px;
+      text-align: center;
+      z-index: 100;
+    }
+
+    header.site-header h1 {
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--xmas-red);
+      font-weight: 800;
+    }
+
+    nav.nav-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      color: var(--xmas-green-dark);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--xmas-red);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 60px 16px;
+    }
+
+    /* Section Subtitle Tag */
+    .section-eyebrow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--xmas-green);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--xmas-red);
+      margin-bottom: 24px;
+    }
+
+    /* 1. Hero: Opened Christmas Card */
+    .hero-opened-card {
+      background: var(--snow-white);
+      border: 3px solid var(--gold-accent);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(185, 28, 28, 0.08);
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .card-seal {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--xmas-red), var(--gold-accent));
+      color: var(--snow-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto 16px auto;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.35);
+      border: 2px solid var(--snow-white);
+    }
+
+    .hero-opened-card h2 {
+      font-size: 32px;
+      color: var(--xmas-red);
+      margin-bottom: 12px;
+    }
+
+    .hero-opened-card .tagline {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-opened-card .album-description {
+      font-size: 14px;
+      color: var(--text-black);
+      max-width: 480px;
+      margin: 0 auto;
+      word-break: break-word;
+    }
+
+    /* 2. Meet The Carmonas (Family Members) */
+    .family-section {
+      margin-bottom: 48px;
+    }
+
+    .family-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .member-card {
+      background: var(--snow-white);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .member-role-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--xmas-green);
+    }
+
+    .circle-accent {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--gold-accent);
+      border-radius: 50%;
+      background: var(--gold-light);
+    }
+
+    .member-card h3 {
+      font-size: 22px;
+      color: var(--xmas-red);
+      margin-bottom: 6px;
+    }
+
+    .member-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .member-photo-frame {
+      width: 100%;
+      height: 220px;
+      background: var(--gold-light);
+      border: 1.5px dashed var(--xmas-green);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .member-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .member-body {
+      font-size: 14px;
+      color: var(--text-black);
+    }
+
+    .member-body p {
+      margin-bottom: 6px;
+    }
+
+    /* 3. Did You Know? Cards */
+    .facts-section {
+      margin-bottom: 48px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: var(--snow-white);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .fact-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 4px;
+    }
+
+    .fact-card h4 {
+      font-size: 18px;
+      color: var(--xmas-green-dark);
+      margin-bottom: 8px;
+    }
+
+    .fact-card p {
+      font-size: 14px;
+      color: var(--text-black);
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    /* 4. Calendar Section */
+    .calendar-section {
+      margin-bottom: 48px;
+    }
+
+    .calendar-box {
+      background: var(--snow-white);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .calendar-header button {
+      background: var(--xmas-red);
+      color: var(--snow-white);
+      border: none;
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .calendar-header span {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--xmas-green-dark);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .calendar-grid .day-name {
+      font-weight: 700;
+      color: var(--xmas-red);
+      padding-bottom: 6px;
+    }
+
+    .calendar-grid .day-cell {
+      padding: 8px 0;
+      border-radius: 8px;
+      color: var(--text-black);
+    }
+
+    .calendar-grid .day-cell.highlight {
+      background: var(--xmas-green);
+      color: var(--snow-white);
+      font-weight: bold;
+    }
+
+    .celebration-list {
+      margin-top: 24px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 16px;
+    }
+
+    .celebration-list h5 {
+      font-size: 15px;
+      color: var(--xmas-red);
+      margin-bottom: 10px;
+    }
+
+    .celebration-list ul {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-black);
+    }
+
+    .celebration-list li {
+      padding: 4px 0;
+    }
+
+    /* 5. Together Picture Section */
+    .together-section {
+      margin-bottom: 48px;
+    }
+
+    .together-card {
+      background: var(--snow-white);
+      border: 3px solid var(--gold-accent);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.1);
+      text-align: center;
+    }
+
+    .together-photo-frame {
+      width: 100%;
+      height: 340px;
+      background: var(--gold-light);
+      border: 2px dashed var(--xmas-red);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .together-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .together-card h3 {
+      font-size: 22px;
+      color: var(--xmas-green-dark);
+      margin-bottom: 8px;
+    }
+
+    .together-card p {
+      font-size: 14px;
+      color: var(--text-black);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      text-align: center;
+      padding: 30px 16px;
+      border-top: 2px solid var(--gold-accent);
+      background: #fafaf5;
+      color: var(--text-black);
+    }
+
+    footer.site-footer h4 {
+      font-size: 18px;
+      color: var(--xmas-red);
+      margin-bottom: 4px;
+    }
+
+    footer.site-footer p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="site-header">
+    <h1>The Carmonas</h1>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#family">The Family</a>
+      <a href="#facts">Did You Know?</a>
+      <a href="#calendar">Birthdays</a>
+      <a href="#together">Together</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. HERO: Opened Christmas Card -->
+    <section id="hero" class="hero-opened-card">
+      <div class="card-seal">C</div>
+      <p class="section-eyebrow">The Carmona Family</p>
+      <h2>The Carmonas</h2>
+      <p class="tagline">"Welcome to my webpage!"</p>
+      <p class="album-description">
+        This webpage will showcase my family,
+        my "Since Day One" parents and a little something about them!
+      </p>
+    </section>
+
+    <!-- 2. MEET THE CARMONAS -->
+    <section id="family" class="family-section">
+      <p class="section-eyebrow">The People In Our Family</p>
+      <h2 class="section-title">Meet the Carmonas</h2>
+
+      <div class="family-cards-list">
+
+        <!-- Gian Danielle C. Carmona -->
+        <article class="member-card">
+          <div class="member-header">
+            <span class="member-role-tag">Me</span>
+            <div class="circle-accent"></div>
+          </div>
+          <h3>Gian Danielle C. Carmona</h3>
+          <p class="member-meta">August 16, 2013 • 13 years old</p>
+          <div class="member-photo-frame">
+            <img src="me2.jpeg" alt="Photo of Gian Danielle C. Carmona">
+          </div>
+          <div class="member-body">
+            <p><strong>Zodiac Sign:</strong> Leo</p>
+            <p><strong>Favorite Colors:</strong> Royal Blue, Crimson Red</p>
+            <p><strong>Hobbies:</strong> Reading, Listening to Music</p>
+            <p></p>
+          </div>
+        </article>
+
+        <!-- Ma. Annie C. Carmona -->
+        <article class="member-card">
+          <div class="member-header">
+            <span class="member-role-tag">Mom</span>
+            <div class="circle-accent"></div>
+          </div>
+          <h3>Ma. Annie C. Carmona</h3>
+          <p class="member-meta">November 19, 1988 • 38 years old</p>
+          <div class="member-photo-frame">
+            <img src="momster.jpeg" alt="Photo of Ma. Annie C. Carmona">
+          </div>
+          <div class="member-body">
+            <p><strong>Zodiac Sign:</strong> Scorpio</p>
+            <p><strong>Favorite Colors:</strong> Apple Green, Yellow</p>
+            <p><strong>Hobbies:</strong> Cleaning, Watching Movies</p>
+            <p></p>
+          </div>
+        </article>
+
+        <!-- Greg J. Carmona -->
+        <article class="member-card">
+          <div class="member-header">
+            <span class="member-role-tag">Dad</span>
+            <div class="circle-accent"></div>
+          </div>
+          <h3>Greg J. Carmona</h3>
+          <p class="member-meta">November 20, 1988 • 38 years old</p>
+          <div class="member-photo-frame">
+            <img src="Versace3.jpeg" alt="Photo of Greg J. Carmona">
+          </div>
+          <div class="member-body">
+            <p><strong>Zodiac Sign:</strong> Scorpio</p>
+            <p><strong>Favorite Colors:</strong> Green, Brown</p>
+            <p><strong>Hobbies:</strong> Cooking, Cleaning</p>
+            <p></p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. DID YOU KNOW? -->
+    <section id="facts" class="facts-section">
+      <p class="section-eyebrow">Family Details</p>
+      <h2 class="section-title">Did You Know?</h2>
+
+      <div class="facts-grid">
+        <article class="fact-card">
+          <div class="fact-number">01</div>
+          <h4>Back-to-Back Birthdays</h4>
+          <p>Mom and Dad share birthdays just one day apart! Mom was born on November 19, 1988, and Dad followed on November 20, 1988.</p>
+        </article>
+
+        <article class="fact-card">
+          <div class="fact-number">02</div>
+          <h4>Double Scorpios & a Leo</h4>
+          <p>Both Annie and Greg share the Scorpio zodiac sign, while Gian shines bright as the family's Leo.</p>
+        </article>
+
+        <article class="fact-card">
+          <div class="fact-number">03</div>
+          <h4>A Household of Shared Passions</h4>
+          <p>Cleaning is a shared favorite chore for both Mom and Dad, while cooking, watching movies, reading, and listening to music fill our weekends.</p>
+        </article>
+
+        <article class="fact-card">
+          <div class="fact-number">04</div>
+          <h4>Our Palette of Favorites</h4>
+          <p>Green tones are loved by both parents (Apple Green and Green), paired with Annie's Yellow and Greg's Brown, while Gian brings bold Royal Blue and Crimson Red.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. BIRTHDAY CALENDAR -->
+    <section id="calendar" class="calendar-section">
+      <p class="section-eyebrow">Important Dates</p>
+      <h2 class="section-title">Birthday Calendar</h2>
+
+      <div class="calendar-box">
+        <div class="calendar-header">
+          <button type="button">&lt;</button>
+          <span>November 2026</span>
+          <button type="button">&gt;</button>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="day-name">Sun</div>
+          <div class="day-name">Mon</div>
+          <div class="day-name">Tue</div>
+          <div class="day-name">Wed</div>
+          <div class="day-name">Thu</div>
+          <div class="day-name">Fri</div>
+          <div class="day-name">Sat</div>
+
+          <div class="day-cell">1</div>
+          <div class="day-cell">2</div>
+          <div class="day-cell">3</div>
+          <div class="day-cell">4</div>
+          <div class="day-cell">5</div>
+          <div class="day-cell">6</div>
+          <div class="day-cell">7</div>
+
+          <div class="day-cell">8</div>
+          <div class="day-cell">9</div>
+          <div class="day-cell">10</div>
+          <div class="day-cell">11</div>
+          <div class="day-cell">12</div>
+          <div class="day-cell">13</div>
+          <div class="day-cell">14</div>
+
+          <div class="day-cell">15</div>
+          <div class="day-cell">16</div>
+          <div class="day-cell">17</div>
+          <div class="day-cell">18</div>
+          <div class="day-cell highlight">19</div>
+          <div class="day-cell highlight">20</div>
+          <div class="day-cell">21</div>
+
+          <div class="day-cell">22</div>
+          <div class="day-cell">23</div>
+          <div class="day-cell">24</div>
+          <div class="day-cell">25</div>
+          <div class="day-cell">26</div>
+          <div class="day-cell">27</div>
+          <div class="day-cell">28</div>
+
+          <div class="day-cell">29</div>
+          <div class="day-cell">30</div>
+          <div class="day-cell"></div>
+          <div class="day-cell"></div>
+          <div class="day-cell"></div>
+          <div class="day-cell"></div>
+          <div class="day-cell"></div>
+        </div>
+
+        <div class="celebration-list">
+          <h5>Family Celebrations</h5>
+          <ul>
+            <li>• August 16 — Gian's Birthday (Leo)</li>
+            <li>• November 19 — Mom's Birthday (Annie, Scorpio)</li>
+            <li>• November 20 — Dad's Birthday (Greg, Scorpio)</li>
+            <li>• December 25 — Christmas Day</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PICTURE TOGETHER -->
+    <section id="together" class="together-section">
+      <p class="section-eyebrow">All Of Us</p>
+      <h2 class="section-title">Together</h2>
+
+      <article class="together-card">
+        <div class="together-photo-frame">
+          <img src="pash.jpeg" alt="The Carmona Family Together">
+        </div>
+        <h3>The Carmonas</h3>
+        <p>This is my family, my greatest blessing, my source of strength, and my forever home. They are the people who make every moment meaningful, bring   happiness to my life, and stand by me through every challenge. We may not always be perfect, and we may have our own differences, but the love we share will always keep us together. Through laughter, tears, struggles, and countless memories, they remind me that I am never alone. I am truly grateful for every moment spent with them, for their endless love, support, and understanding. No matter where life takes us, my family will always be my safe place, my greatest treasure, and the people I will cherish forever. </p>
+      </article>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <h4>The Carmona Family</h4>
+    <p>Three members. Countless memories.</p>
+    <p>© 2026 • The Carmona Family Archive</p>
+  </footer>
+
+</body>
+</html>
